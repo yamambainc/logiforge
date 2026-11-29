@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The answer judges that the undecided choices (how to forecast, how to set order quantities, how to detect likely stock-outs) are child hypotheses with candidate stories under them, and that h-f3 having one story is explained in its background
+The answer judges that the undecided choices (how to forecast, how to detect likely stock-outs) are child hypotheses with candidate stories under them, and that the single way of setting order quantities is explained in the background of h-f2

@@ -109,7 +109,7 @@ apply request のレビューは、[logiforge-review](https://github.com/yamamba
 ノードを対象にした open の apply request がある作業は、既定では出ない。それも見るときは `--include-claimed` を付ける。
 種類ごとに、次のことをする。
 
-- `undecided_leaf`：検証する前に、1 回の実験・計算・文献の確認で真偽が決まる大きさかを確かめる。
+- `undecided_leaf`：検証する前に、1 回の実験・計算・文献の確認・人への依頼の回答で真偽が決まる大きさかを確かめる。
   - 決まらないなら、`story.create` で切る（下の「木を切る」）。
   - 決まるときだけ、検証して `verdict.submit` を出す。
 - `needs_reconsideration`：次のどれかをする（[要再検討の仮説に対してすること](https://github.com/yamambainc/logiforge/blob/main/docs/tree/falsification.md#要再検討の仮説に対してすること)）。
@@ -146,7 +146,7 @@ apply request のレビューは、[logiforge-review](https://github.com/yamamba
    - 子仮説は、「〜の決め方がある」のように、選択を決めれば親仮説に届く主張にする。
 4. 各子仮説について、1 に戻る。
 
-葉にしてよいのは、1 回の実験・計算・文献の確認で真偽が決まるまで下ろした仮説だけである。
+葉にしてよいのは、1 回の実験・計算・文献の確認・人への依頼の回答で真偽が決まるまで下ろした仮説だけである。
 
 - 「構成がある」「設計を書いた」は、実現できることの根拠にしない。
   - 構成の部品ごとに「その部品を実現できる」という仮説を立て、その下を切る。
