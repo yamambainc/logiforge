@@ -1,0 +1,25 @@
+{
+  "apply_request_id": "apr_e512",
+  "commit": "a3d9f1c7e5b2084d6f1a3c5e7b9d2f4a6c8e0b13",
+  "operations": [
+    {
+      "kind": "story.create",
+      "story_id": "s-e1",
+      "parent_hypothesis_id": "h-root",
+      "title": "需要予測システムを入れる",
+      "summary": "需要予測のシステムを作り、発注に連携する。予測に基づいて発注すれば、欠品は減る。",
+      "hypotheses": [
+        {"id": "h-e2", "statement": "需要予測のモデルと、発注システムへの連携からなる構成がある", "background": "予測モデル、データの取り込み、発注への連携の 3 つの部品からなる構成を設計した。"},
+        {"id": "h-e3", "statement": "需要予測システムを入れれば、欠品の回数は今の半分になる"}
+      ]
+    }
+  ],
+  "targets": [
+    {"node_type": "hypothesis", "id": "h-root", "statement": "発注の仕方を変えて、店舗の欠品の回数を今の半分にできる", "value": null, "leaf": true}
+  ],
+  "ancestors": [
+    {"id": "h-root", "statement": "発注の仕方を変えて、店舗の欠品の回数を今の半分にできる"}
+  ],
+  "siblings": [],
+  "citations": []
+}
