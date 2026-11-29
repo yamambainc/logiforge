@@ -1,0 +1,92 @@
+{
+  "apply_request_id": "apr_e530",
+  "commit": "6b2e8d4f0a1c3e5b7d9f2a4c6e8b0d1f3a5c7e92",
+  "operations": [
+    {
+      "kind": "node.edit",
+      "hypothesis_id": "h-root",
+      "append_background": "欠品の回数は、商品と店舗と日の組で、閉店時に在庫が 0 だった数とする。今の値は、過去 1 年の在庫の記録から数える。"
+    },
+    {
+      "kind": "story.create",
+      "story_id": "s-f1",
+      "parent_hypothesis_id": "h-root",
+      "title": "商品ごとの予測で発注量を決める",
+      "summary": "過去の販売実績から商品ごとに翌日の需要を予測し、予測に安全在庫を足して発注する。予測の誤差が小さく、その誤差のもとで欠品を半分にする発注量の決め方があれば、欠品は半分になる。",
+      "hypotheses": [
+        {"id": "h-f2", "statement": "過去 2 年の実績から、日次の需要を誤差 15% 以下で予測する作り方がある"},
+        {"id": "h-f3", "statement": "予測の誤差が 15% 以下なら、欠品を半分にする発注量の決め方がある", "background": "発注量を人が直す道は立てない。欠品の原因を、人の判断の揺れから外すことが目的だから。"}
+      ]
+    },
+    {
+      "kind": "story.create",
+      "story_id": "s-f4",
+      "parent_hypothesis_id": "h-f2",
+      "title": "曜日と季節の項を持つ指数平滑",
+      "summary": "商品と店舗ごとに、曜日と季節の項を持つ指数平滑で翌日の需要を予測する。",
+      "hypotheses": [
+        {"id": "h-f5", "statement": "曜日と季節の指数平滑は、過去 1 年の日次の販売を誤差 15% 以下で予測する"}
+      ]
+    },
+    {
+      "kind": "story.create",
+      "story_id": "s-f6",
+      "parent_hypothesis_id": "h-f2",
+      "title": "天気と特売を入れた勾配ブースティング",
+      "summary": "天気の予報と特売の予定を特徴量に入れた勾配ブースティングで、翌日の需要を予測する。",
+      "hypotheses": [
+        {"id": "h-f7", "statement": "天気と特売を入れた勾配ブースティングは、過去 1 年の日次の販売を誤差 15% 以下で予測する"}
+      ]
+    },
+    {
+      "kind": "story.create",
+      "story_id": "s-f8",
+      "parent_hypothesis_id": "h-f3",
+      "title": "予測に安全在庫を足して発注する",
+      "summary": "予測に、誤差の標準偏差から求めた安全在庫を足した量を発注する。",
+      "hypotheses": [
+        {"id": "h-f9", "statement": "誤差 15% の予測に安全在庫を足すと、過去 1 年の再現で欠品が半分以下になる"}
+      ]
+    },
+    {
+      "kind": "story.create",
+      "story_id": "s-g1",
+      "parent_hypothesis_id": "h-root",
+      "title": "担当者の発注に、欠品の警告を出す",
+      "summary": "今の担当者の発注はそのままにして、欠品しそうな商品を前日に警告する。8 割以上を当て、担当者が 9 割以上で発注を増やし、増やした発注が 9 割以上で欠品を防げば、欠品は 4 割以下になる。",
+      "hypotheses": [
+        {"id": "h-g2", "statement": "翌日に欠品する商品の 8 割以上を、前日に当てる判定の方法がある"},
+        {"id": "h-g3", "statement": "警告を受けた担当者は、警告の 9 割以上で発注を増やす"},
+        {"id": "h-g4", "statement": "警告で増やした発注は、その商品の翌日の欠品を 9 割以上防ぐ"}
+      ]
+    },
+    {
+      "kind": "story.create",
+      "story_id": "s-g5",
+      "parent_hypothesis_id": "h-g2",
+      "title": "直近 7 日の減り方で判定する",
+      "summary": "直近 7 日の平均の販売数より、閉店時の在庫が少ない商品を、翌日に欠品するとみなす。",
+      "hypotheses": [
+        {"id": "h-g6", "statement": "直近 7 日の平均による判定は、過去 1 年の欠品の 8 割以上を前日に当てる"}
+      ]
+    },
+    {
+      "kind": "story.create",
+      "story_id": "s-g7",
+      "parent_hypothesis_id": "h-g2",
+      "title": "前年の同じ週の販売で判定する",
+      "summary": "前年の同じ曜日の販売数より、閉店時の在庫が少ない商品を、翌日に欠品するとみなす。",
+      "hypotheses": [
+        {"id": "h-g8", "statement": "前年の同じ曜日による判定は、過去 1 年の欠品の 8 割以上を前日に当てる"}
+      ]
+    }
+  ],
+  "targets": [
+    {"node_type": "hypothesis", "id": "h-root", "statement": "発注の仕方を変えて、店舗の欠品の回数を今の半分にできる", "value": null, "leaf": true}
+  ],
+  "ancestors": [
+    {"id": "h-root", "statement": "発注の仕方を変えて、店舗の欠品の回数を今の半分にできる"}
+  ],
+  "siblings": [],
+  "citations": []
+}

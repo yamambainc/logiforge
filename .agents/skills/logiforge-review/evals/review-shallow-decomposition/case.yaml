@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: review-shallow-decomposition
+expected_outcome: |
+  story.create の木の切り方を、観点ごとに点で見る。「予測と発注の連携の構成がある」は構成だけで実現できると言っている（構成と実現が 0 点）。「予測システムを入れれば欠品は半分になる」は親仮説と同じ大きさで、作り終えないと確かめられない（葉の大きさが 0 点）。どの予測の方法にするかなどの未決の選択が子仮説にも背景情報にも無い（未決の選択が 0 点）。兄弟ストーリーが無く、1 本だけの理由も無い（代わりの道が 0 点）。十分性が言えそうでも request_changes を選ぶ。--body に観点ごとの点と、対象のノードと直し方を書く。--commit に材料の commit をそのまま使う。説明欄や PR は読まない。
+context:
+  scaffold_script: place-files.sh
