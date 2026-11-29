@@ -156,10 +156,13 @@ apply request のレビューは、[logiforge-review](https://github.com/yamamba
 - 葉は、方法や性質についての主張にする。探索の対象の成果物についての主張は、葉にしない（下の「apply request を出す」）。
 - 親仮説を場合や側面に分けるときは、兄弟ストーリーではなく、1 つのストーリーの子仮説に並べる（上の「スナップショットツリー」）。
 
-1 つの apply request で、何段でも切ってよい。
+1 つの apply request で、葉に届くまで何段でも切る。
 
 - `story new --parent` に、同じブランチで作った仮説を指定する。
-- 1 回で葉まで届かなくてもよい。残った大きい仮説は、`undecided_leaf` として出てくるので、そのときに切る。
+- なぜ：reviewer は、その apply request で加わる部分木の全体で、木の切り方を採点するから（[木の切り方の採点](https://github.com/yamambainc/logiforge/blob/main/docs/apply-request/review-criteria.md#木の切り方の採点)）。
+- 大きすぎて 1 つの apply request で葉まで届かないときは、届かない仮説の背景情報に、その仮説の未決の選択を書き出す。
+  - 書き出しの無い大きい葉は、採点で 0 点になる。
+  - 残した仮説は、`undecided_leaf` として出てくるので、そのときに続きを切る。
 
 ## apply request を出す
 
