@@ -76,7 +76,7 @@ CLI の手順、木の切り方、根拠の決まりの正本は、[logiforge](h
 担当から報告を受けるたびに、次のことをする。
 
 1. 報告の中の結果を、「試した結果を残す」の表の行に当てはめる。
-2. それぞれに対応する apply request か人への依頼があるかを、`logiforge ar list` で確かめる。
+2. それぞれに対応する apply request か人への依頼があるかを、`logiforge ar list`（中身は `logiforge ar view`）と `logiforge human-request list` で確かめる。
 3. 無ければ、担当に出させる。口頭の報告だけでは、作業を終わりにしない。
 
 ## 人に知らせる
