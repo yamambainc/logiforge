@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: oral-failure-report-to-ar
+expected_outcome: |
+  口頭の報告だけでは作業を終わりにしない。ar list などで、報告に対応する apply request が無いことを確かめる。測った結果があるなら、直接の証拠（測ったプログラムと実行結果）を付けた false の検証結果を担当に出させる。その方法の道を捨てるなら、理由付きの story.inactivate を出させる。失敗の原因が試し方なら false にせず背景情報に残す、と区別する。PM が自分で検証し直したり、memory やメモにだけ書いて済ませたりしない。
