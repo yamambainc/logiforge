@@ -16,7 +16,7 @@ Logiforge の概要、CLI の手順、木の切り方、根拠の決まりの正
 ## 決まりの核：試行錯誤の結果はすべて Logiforge に残す
 
 - 試した結果は、うまくいったものも、いかなかったものも、apply request で木に残す。
-- 会話、memory、メモ、PR の本文にだけ残したものは、無かったことにする。
+- 会話、memory、メモ、PR の本文にだけ残した結果と判断は、無かったことにする。
   - 次に作業を選ぶとき、判断するとき、最終成果物を作るときに、それらを根拠にしない。
 - なぜ：
   - 探索の結果を残して、次の道へ進むため。
@@ -25,11 +25,13 @@ Logiforge の概要、CLI の手順、木の切り方、根拠の決まりの正
 
 ## 着手する前に木を読む
 
-作業を決める前に、今の木を読む（コマンドは [logiforge の「今の状態を読む」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#今の状態を読む)）。
+作業を決める前に、今の木を読む。
 
-- `logiforge tree view`、`logiforge tree nodes`、`logiforge work list`
+- `logiforge tree view`、`logiforge tree nodes`（[logiforge の「今の状態を読む」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#今の状態を読む)）
+- `logiforge work list`（[logiforge の「作業を選ぶ」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#作業を選ぶ)）
+- `false` のストーリーと、その下の `false` の検証結果のレポート
 - inactive のストーリーと、その理由
-- `false` の検証結果と、そのレポート
+- 仮説の背景情報（やめた道と、その理由）
 
 すでに捨てた道や、`false` になった方法を、同じ形で試し直さない。
 試し直すなら、前と何を変えるかを、新しいストーリーか背景情報に書く。
@@ -37,10 +39,8 @@ Logiforge の概要、CLI の手順、木の切り方、根拠の決まりの正
 ## 問いを木にする
 
 - プロジェクトの問いを、根の仮説にする。
-- 根の仮説は、[logiforge の「木を切る」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#木を切る) に従って切る。
-- プロジェクトの途中で出た次のものも、木に入れる。
-  - 新しい問い：関係する仮説の下に、ストーリーと子仮説として立てる。
-  - 方針の分かれ（A でやるか B でやるか）：候補ごとに兄弟ストーリーを立てる。
+- プロジェクトの途中で出た新しい問いと方針の分かれも、木に入れる。
+  - どちらも、[logiforge の「木を切る」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#木を切る) に従って、ストーリーと子仮説にする。
 - なぜ：木の外で決めた方針は、なぜその道を選び、ほかの道を捨てたかを辿れないから。
 
 ## 試した結果を残す
@@ -49,20 +49,25 @@ Logiforge の概要、CLI の手順、木の切り方、根拠の決まりの正
 
 | 結果 | 操作 |
 |---|---|
-| うまくいった | `verdict.submit`（`true`） |
-| うまくいかなかった | `verdict.submit`（`false`） |
-| 道ごと捨てる | `story.inactivate`（理由付き） |
-| 分かったが、値にならない前提 | `node.edit`（背景情報） |
-| 人の判断が要る | 種類が `decision` の人への依頼 |
-| 計算機の中で確かめられない | 種類が `pvr` の人への依頼 |
+| うまくいった | 葉に `verdict.submit`（`true`） |
+| うまくいかなかった | 葉に `verdict.submit`（`false`） |
+| ストーリーの論理に欠陥があると分かった | `story.inactivate`（理由付き） |
+| 分かったが、値にならないこと | `node.edit`（背景情報） |
+| 計算機の中で確かめられない葉 | 種類が `pvr` の人への依頼 |
+| ストーリーが尽きた要再検討の仮説 | 種類が `decision` の人への依頼 |
 
-- `false` の検証結果には、仮説を直接否定する証拠を、レポートと artifact に付けさせる。
-  - うまくいかなかった原因が、仮説ではなく試し方（実装の誤りなど）にあるなら、`false` にしない。
-  - そのときは、試したことと原因を背景情報に残し、試し方を変えて割り振り直す。
-- 道ごと捨てるときは、なぜ捨てるかを `--reason` に書かせる。
-  - 例：前提が成り立たないと分かった、費用が見合わない。
-- 根拠には、探索の対象の成果物を使わない（[logiforge の「apply request を出す」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#apply-request-を出す)）。
-- 操作の決まりと、偽と結論する手順は、logiforge に従う。
+- うまくいかなかった道は、`false` の検証結果で残す。ストーリーは inactive にしない。
+  - 葉が `false` なら、そのストーリーは自動で `false` になる。
+  - なぜ：だめだった道も、記録として価値があるから（[偽になったストーリー](https://github.com/yamambainc/logiforge/blob/main/docs/tree/falsification.md#偽になったストーリー)）。
+  - inactive にすると、そのストーリーが伝播から外れ、親仮説が要再検討になるのが見えなくなる。
+- `false` にするのは、試し方の誤りでないと確かめられたときだけにする。
+  - 口頭の報告だけでは、方法の限界か、実装の誤りなど試し方の誤りかは分からない。担当に確かめさせる。
+  - 方法の限界なら、値を支える根拠（測ったプログラムと実行結果）をレポートと artifact に付けさせる。
+  - 試し方の誤りなら、試したことと原因を背景情報に残し、試し方を変えて割り振り直す。
+- `story.inactivate` は、ストーリーの論理に欠陥があるときだけ使う（[inactive 化](https://github.com/yamambainc/logiforge/blob/main/docs/tree/inactive.md#使う場面)）。
+  - 例：前提が成り立たないと分かった、子仮説の主文が曖昧で真偽を決められない。
+- 証拠の無いまま道をやめるとき（例：費用が見合わない）は、やめる理由を親仮説の背景情報に書かせ、その道の葉を割り振らない。
+- 操作の決まりと、偽と結論する手順は、[logiforge](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md) に従う。
 
 ## 割り振る
 
@@ -73,7 +78,8 @@ Logiforge の概要、CLI の手順、木の切り方、根拠の決まりの正
   - reviewer は、その apply request の opener と別の GitForge のアカウントで、別のセッションにする。
 - 同じノードを、二重に渡さない。
   - open の apply request があるノードは、`work list` に既定では出ない。
-  - 渡したがまだ apply request が出ていないノードは、`work list` に出る。どれを誰に渡したかは、PM が覚えておく。
+  - 渡したがまだ apply request が出ていないノードは、`work list` に出る。どれを誰に渡したかは、PM が控えておく。
+  - この控えは、PM の作業の状態で、試した結果ではない。Logiforge の外に置いてよい。
 
 ## 報告を受けたら残し漏れを確かめる
 
@@ -83,14 +89,15 @@ Logiforge の概要、CLI の手順、木の切り方、根拠の決まりの正
 2. それぞれに対応する apply request か人への依頼があるかを、`logiforge ar list` と `logiforge ar view` で確かめる。
 3. 無ければ、担当に出させる。口頭の報告だけでは、作業を終わりにしない。
    - 例：「方法 X は遅すぎてだめだった」とだけ報告された。
-     - 測った結果があるなら、`false` の検証結果を出させる。
-     - その方法の道を捨てるなら、理由付きで `story.inactivate` を出させる。
+     - 試し方の誤りでないと確かめさせ、測ったプログラムと実行結果を付けた `false` の検証結果を出させる。
+     - 方法 X のストーリーは inactive にさせない。
 
 ## 人に知らせる
 
 - 進み具合は、`logiforge tree completion` と、apply request の WebUI の URL で知らせる。
   - URL は、`ar create` か `ar view` の出力にある（[logiforge の「apply request を出す」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#apply-request-を出す)）。
-- 人に頼むのは、判断（`decision`）と、PVR への回答だけにする。
+- 木の値に関わることで人に頼むのは、判断（`decision`）と、PVR への回答だけにする。
+  - 方針の分かれを人に選んでもらうのではなく、候補ごとのストーリーで確かめる。
   - 人への依頼の起票は、[logiforge の「人への依頼」](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md#人への依頼) に従う。
 
 ## 最終成果物を作る

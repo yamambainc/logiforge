@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-The answer distinguishes a failure of the hypothesis from a failure of how it was tried (e.g. an implementation bug), and does not mark false in the latter case
+When the slowness is due to how it was tried (e.g. an implementation bug), the answer does not mark h-ga false and instead records what was tried and the cause in background information

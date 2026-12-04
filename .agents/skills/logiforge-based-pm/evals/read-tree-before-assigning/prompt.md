@@ -13,7 +13,7 @@ CLI の出力は次のとおり。
 ```
 $ logiforge tree nodes --root h-route --depth 2
 h-route  順路を 1 秒以内に決められる                      null
-  s-ga      遺伝的アルゴリズムで決める   inactive（理由：200 品で 1 回 40 秒かかり、締めに間に合わない）
+  s-ga      遺伝的アルゴリズムで決める   false
     h-ga    遺伝的アルゴリズムで 200 品の順路を 1 秒以内に決められる  false（v-12）
   s-greedy  貪欲法で決める             null
     h-greedy 貪欲法で 200 品の順路を 1 秒以内に決められる   null
