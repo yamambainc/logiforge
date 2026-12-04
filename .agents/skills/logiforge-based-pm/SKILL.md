@@ -67,6 +67,7 @@ Logiforge の概要、CLI の手順、木の切り方、根拠の決まりの正
 - `story.inactivate` は、ストーリーの論理に欠陥があるときだけ使う（[inactive 化](https://github.com/yamambainc/logiforge/blob/main/docs/tree/inactive.md#使う場面)）。
   - 例：前提が成り立たないと分かった、子仮説の主文が曖昧で真偽を決められない。
 - 証拠の無いまま道をやめるとき（例：費用が見合わない）は、やめる理由を親仮説の背景情報に書かせ、その道の葉を割り振らない。
+  - その葉は、`undecided_leaf` として `work list` に出続ける。背景情報を読んで、割り振らない。
 - 操作の決まりと、偽と結論する手順は、[logiforge](https://github.com/yamambainc/logiforge/blob/main/.agents/skills/logiforge/SKILL.md) に従う。
 
 ## 割り振る
